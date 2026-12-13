@@ -628,7 +628,7 @@ render();
 
 <script>
 // Catch-up call request. Set to the HTTP trigger URL of flow CC01 (see C:\Projects\catch-up-call\README.md).
-const CC_ENDPOINT = "REPLACE_WITH_CC01_TRIGGER_URL";
+const CC_ENDPOINT = "https://f6b6e910b36debfc908df4d757672a.a1.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/22/workflows/1e0bfd9f19eb4a4b9c1e6cb48a73c64f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=wS5flgRK16uVN5U_J-Yh-R2IhNEqSK6-c0ocAWQE0bM";
 document.getElementById("ccForm").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, msg = document.getElementById("ccMsg"), btn = document.getElementById("ccSend");
