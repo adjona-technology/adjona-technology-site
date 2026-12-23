@@ -30,8 +30,8 @@
 
   var CONFIG = {
     endpoint: attr('data-endpoint') || 'https://func-adjona-assistant-o27c54dy.azurewebsites.net/api/chat',
-    // Cloudflare's always-pass TEST key until the real "Doeth" widget is created (stage 3 checklist)
-    sitekey: attr('data-sitekey') || '1x00000000000000000000AA',
+    // Cloudflare Turnstile widget "Doeth" (Managed): adjona.com, www.adjona.com, businessapps.adjona.com
+    sitekey: attr('data-sitekey') || '0x4AAAAAAG-z9Y1hy1Z7R9Oq',
     bookUrl: 'https://adjona.com/book',
     privacyUrl: 'https://adjona.com/adjona-privacy.html#doeth',
     maxChars: 800,
