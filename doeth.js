@@ -50,7 +50,7 @@
     subtitle: "(Welsh for \u2018wise\u2019), Adjona\u2019s AI assistant",
     greeting: "Hello, I\u2019m Doeth (Welsh for \u2018wise\u2019), Adjona\u2019s AI assistant. I can answer questions about our Microsoft 365 and business apps services, prices and free webinars. Please don\u2019t share personal details here.",
     notice: 'AI answers can be wrong. Prices and terms on adjona.com are the final word.',
-    suggestions: ['What does the Health Check cover?', 'Do you offer anything free for charities?', 'When is the next free webinar?'],
+    suggestions: ['What does the Health Check cover?', 'Do you have any offers for charities?', 'When is the next free webinar?'],
     suggestionsBusinessApps: ['What does the Sales Process Review cover?', 'Can you connect Dynamics 365 Sales and Business Central?', 'When is the next business apps webinar?'],
     placeholder: 'Type your question',
     send: 'Send',
