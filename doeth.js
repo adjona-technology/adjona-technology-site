@@ -380,8 +380,8 @@
   // Descriptive labels for bare adjona.com addresses, in case a reply shows one instead of a named link.
   // [path, label when the link stands on its own, label when it sits mid-sentence]
   var LINK_LABELS = [
-    [/^\/?$/, 'Visit adjona.com', 'adjona.com'],
-    [/^\/book\/?$/, 'Book a free 30-minute conversation', 'the booking page'],
+    [/^\/?(\?|$)/, 'Visit adjona.com', 'adjona.com'],
+    [/^\/book\/?(\?|$)/, 'Book a free 30-minute conversation', 'the booking page'],
     [/^\/prices\.html/, 'View pricing and request a proposal', 'the prices page'],
     [/^\/five-free-charity-reviews\.html/, 'Check eligibility and apply', 'the free review page'],
     [/^\/events\.html/, 'See the upcoming webinars', 'the events page'],
@@ -389,12 +389,14 @@
     [/^\/insights\/./, 'Read the article', 'the article'],
     [/^\/insights\.html/, 'Browse the articles', 'the Insights page'],
     [/^\/packages\.html/, 'See the solution packages', 'the solution packages page'],
+    [/^\/enquiry\.html\?re=five-free/, 'Check eligibility and apply', 'the application form'],
+    [/^\/enquiry\.html/, 'Send an enquiry', 'the enquiry form'],
     [/^\/contact\.html/, 'Contact Adjona', 'the contact page'],
     [/^\/adjona-privacy\.html/, 'Read the privacy policy', 'the privacy policy']
   ];
   function labelFor(url, midSentence) {
     if (/^https:\/\/businessapps\.adjona\.com(\/|$)/.test(url)) return midSentence ? 'the business apps site' : 'Visit the business apps site';
-    var m = /^https:\/\/(?:www\.)?adjona\.com(\/[^?#]*)?/.exec(url);
+    var m = /^https:\/\/(?:www\.)?adjona\.com(\/[^#]*)?/.exec(url);   // path with any ?query
     if (!m) return url;
     var path = m[1] || '/';
     for (var i = 0; i < LINK_LABELS.length; i++) if (LINK_LABELS[i][0].test(path)) return LINK_LABELS[i][midSentence ? 2 : 1];
