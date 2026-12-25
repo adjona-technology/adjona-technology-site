@@ -39,6 +39,10 @@ jobs:
         id: pub
         run: python3 .github/scripts/publish_scheduled.py
 
+      - name: Make sure every page loads Doeth
+        if: steps.pub.outputs.count != '0'
+        run: python3 .github/scripts/add_doeth.py
+
       - name: Commit and push
         if: steps.pub.outputs.count != '0'
         run: |
