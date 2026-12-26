@@ -97,6 +97,17 @@
     '#doeth-launcher,#doeth-panel,#doeth-panel *,#doeth-panel *::before,#doeth-panel *::after{box-sizing:border-box;}' +
     '#doeth-launcher :focus-visible,#doeth-launcher:focus-visible,#doeth-panel :focus-visible{outline:3px solid var(--d-amber);outline-offset:2px;}' +
     '.d-owl .o-body{fill:#E8B64D}.d-owl .o-eye{fill:#fff}.d-owl .o-pupil{fill:#0b3a63}.d-owl .o-beak{fill:#B9821E}' +
+    /* Doeth comes to life: blinks, glances about, bobs gently, waves hello with the greeting, tilts while thinking */
+    '.d-owl{overflow:visible}.d-owl .o-eye,.d-owl .o-pupil{transform-box:fill-box;transform-origin:center;animation:doeth-blink 5.5s infinite;}' +
+    '.d-owl .o-pupil{animation:doeth-blink 5.5s infinite,doeth-look 11s ease-in-out infinite;}' +
+    '#doeth-launcher .d-badge svg{animation:doeth-bob 4.5s ease-in-out infinite;}' +
+    '#doeth-launcher.d-hello .d-badge svg{animation:doeth-hello 1.1s ease-in-out 2;}' +
+    '#doeth-panel.d-thinking .d-avatar svg{animation:doeth-tilt 1.6s ease-in-out infinite;}' +
+    '@keyframes doeth-blink{0%,93%,100%{scale:1 1}96%{scale:1 .1}}' +
+    '@keyframes doeth-look{0%,40%,100%{translate:0 0}48%,58%{translate:-.7px 0}66%,76%{translate:.7px 0}}' +
+    '@keyframes doeth-bob{0%,100%{translate:0 0}50%{translate:0 -1.5px}}' +
+    '@keyframes doeth-hello{0%,100%{rotate:0deg;translate:0 0}25%{rotate:-12deg;translate:0 -3px}50%{rotate:0deg;translate:0 -4px}75%{rotate:12deg;translate:0 -3px}}' +
+    '@keyframes doeth-tilt{0%,100%{rotate:0deg}50%{rotate:-10deg}}' +
 
     /* Launcher */
     '#doeth-launcher{position:fixed;right:1.5rem;bottom:1.5rem;z-index:9000;display:flex;align-items:center;gap:.65rem;' +
@@ -185,7 +196,7 @@
     '#doeth-panel .d-count[data-warn="true"]{color:#b8410e;font-weight:700;}' +
 
     '@media (max-width:520px){#doeth-panel{right:0;left:0;bottom:0;width:100%;height:88vh;border-radius:18px 18px 0 0;}#doeth-launcher{right:1rem;bottom:1rem;}}' +
-    '@media (prefers-reduced-motion:reduce){#doeth-teaser{animation:none;}#doeth-launcher,#doeth-panel .d-chip{transition:none;}#doeth-panel .d-dots i{animation:none;opacity:.7;}}' +
+    '@media (prefers-reduced-motion:reduce){.d-owl,.d-owl *,#doeth-launcher .d-badge svg{animation:none!important;}#doeth-teaser{animation:none;}#doeth-launcher,#doeth-panel .d-chip{transition:none;}#doeth-panel .d-dots i{animation:none;opacity:.7;}}' +
     '@media print{#doeth-launcher,#doeth-panel,#doeth-teaser{display:none!important;}}';
 
   // ---------- Build ----------
@@ -299,6 +310,8 @@
     try { sessionStorage.setItem(CONFIG.storeKey + '_teaser', '1'); } catch (e) {}
     placeTeaser();
     teaser.hidden = false;
+    launcher.classList.add('d-hello');
+    setTimeout(function () { launcher.classList.remove('d-hello'); }, 2400);
     teaserTimer = setTimeout(hideTeaser, CONFIG.teaserFor);
   }
   function hideTeaser() {
@@ -442,6 +455,7 @@
   var statusNode = null;
   function setStatus(text) {
     if (statusNode) { statusNode.remove(); statusNode = null; }
+    panel.classList.toggle('d-thinking', !!text);
     if (text) {
       var dots = el('span', { class: 'd-dots', 'aria-hidden': 'true' }, [el('i'), el('i'), el('i')]);
       statusNode = el('div', { class: 'd-status', role: 'status' }, [dots, text === TEXT.thinking ? el('span', { class: 'd-label', text: text }) : text]);
