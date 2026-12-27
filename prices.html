@@ -601,6 +601,8 @@ document.getElementById("form").addEventListener("submit", async e => {
     if (!r.ok || j.ok === false) throw new Error(j.message || "The request was not accepted.");
     msg.className = "pk-msg ok";
     msg.textContent = "Thank you. Your request has been received. Your proposal will be reviewed and emailed to " + payload.email + ", normally within one working day.";
+    // GA4: count the proposal request as a lead. No personal details are sent.
+    if (typeof window.gtag === "function") { window.gtag("event", "generate_lead", { form_name: "proposal_request", service_count: payload.services.length }); }
     f.reset(); chosen.clear(); refresh(); if (window.turnstile) turnstile.reset();
   } catch (err) {
     if (window.turnstile) turnstile.reset();
@@ -651,6 +653,8 @@ document.getElementById("ccForm").addEventListener("submit", async e => {
     if (!r.ok || j.ok === false) throw new Error(j.message || "The request was not accepted.");
     msg.className = "pk-msg ok";
     msg.textContent = "Thank you. We'll check your details and email your invoice to " + payload.email + ". If we can't match you to an existing client, we'll let you know.";
+    // GA4: count the catch-up call request. No personal details are sent.
+    if (typeof window.gtag === "function") { window.gtag("event", "generate_lead", { form_name: "catch_up_call" }); }
     f.reset();
   } catch (err) {
     msg.className = "pk-msg err";
