@@ -75,10 +75,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 /* PAGE HERO */
 .page-hero{padding:calc(var(--nav-h) + 5rem) 4rem 5rem;border-bottom:2px solid var(--ink);background:var(--ms-blue);}
 .page-hero-inner{max-width:860px;}
-.page-breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:1.5rem;}
-.page-breadcrumb a{color:rgba(255,255,255,.6);text-decoration:none;}
+.page-breadcrumb{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:1.5rem;}
+.page-breadcrumb a{color:rgba(255,255,255,.85);text-decoration:none;}
 .page-breadcrumb a:hover{color:#fff;}
-.page-tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.2em;color:var(--ms-yel);margin-bottom:1.5rem;display:block;padding-left:2.25rem;position:relative;}
+.page-tag{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.2em;color:#FFB81C;margin-bottom:1.5rem;display:block;padding-left:2.25rem;position:relative;}
 .page-tag::before{content:'';width:28px;height:2px;background:var(--ms-yel);position:absolute;left:0;top:50%;transform:translateY(-50%);}
 .page-hero h1{font-family:'Epilogue',sans-serif;font-size:clamp(2.8rem,5vw,5.5rem);font-weight:900;line-height:.92;letter-spacing:-.04em;color:#fff;margin-bottom:1.5rem;}
 .page-hero h1 .serif{font-family:'Lora',serif;font-style:italic;font-weight:500;}
@@ -230,7 +230,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
     <div class="logo-name">Adjona <span>Technology</span></div>
   </a>
   <ul class="nav-links">
-    <li><a href="index.html#approach">About</a></li>
+    <li><a href="index.html#about">About</a></li>
     <li><a href="services.html">Services</a></li>
     <li><a href="projects-support.html">Projects &amp; Support</a></li>
     <li><a href="packages.html">Solution Packages</a></li>
@@ -314,14 +314,26 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
         "case-assessment-workflow": "the Case & Assessment Workflow package",
         "property-compliance-visibility": "the Property Compliance Visibility package",
         "evidence-workspace": "the Evidence Workspace package",
+        "ai-knowledge-assistant": "the AI Knowledge Assistant package",
+        "charity-operations-hub": "the Charity Operations Hub",
+        "charity-operations-hub-complete": "the Charity Operations Hub Complete",
+        "trustee-manager": "Trustee Manager",
+        "charity-governance-hub": "the Charity Governance Hub",
+        "casework-hub": "the Casework Hub",
+        "care-hub": "the Care Hub",
+        "dspt-evidence": "DSPT Evidence",
+        "occupational-health-hub": "the Occupational Health Hub",
         "sharepoint-consultancy": "SharePoint consultancy",
         "projects-support": "project or ongoing support work",
-        "governance-snapshot": "the Governance Snapshot"
+        "governance-snapshot": "the Governance Snapshot",
+        "five-free-charity-reviews": "one of the five free charity reviews"
       };
       var key = new URLSearchParams(location.search).get("re");
       var el = document.getElementById("enquiry-topic");
       if (key && topics[key] && el) {
-        el.textContent = "You are asking about " + topics[key] + ". Please mention it in your message so we can prepare the right proposal.";
+        el.textContent = key === "five-free-charity-reviews"
+          ? "You are asking about " + topics[key] + ". Please mention it in your message so we can check whether your charity qualifies."
+          : "You are asking about " + topics[key] + ". Please mention it in your message so we can prepare the right proposal.";
         el.hidden = false;
       }
     })();

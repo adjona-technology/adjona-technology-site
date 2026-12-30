@@ -154,6 +154,33 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .contact-line-val a{color:var(--ms-blue);text-decoration:none;}
 .contact-line-val a:hover{text-decoration:underline;}
 
+/* HUBS AND PACKAGES */
+.defs{padding:3rem 4rem 0;}
+.defs h2,.hubs h2{font-family:'Epilogue',sans-serif;font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem;}
+.defs-grid{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink);}
+.def{padding:1.75rem;border-right:2px solid var(--ink);}
+.def:last-child{border-right:none;}
+.def h3,.hub h4{font-family:'Epilogue',sans-serif;font-size:1.1rem;font-weight:900;letter-spacing:-.02em;margin-bottom:.6rem;}
+.def p,.hub p,.hubs-intro,.defs-note{font-size:.92rem;color:var(--muted);line-height:1.75;}
+.defs-note{margin-top:1rem;max-width:820px;}
+.defs a,.hub p a{color:var(--ms-blue);font-weight:700;text-decoration:none;}
+.defs a:hover,.hub p a:hover{text-decoration:underline;}
+.pkg-gets{font-size:.92rem;line-height:1.6;color:var(--ink);margin-bottom:1rem;}
+.hubs{padding:4rem;border-top:2px solid var(--ink);}
+.hubs-intro{max-width:820px;}
+.hubs-group{font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ms-blue);margin:2.25rem 0 .9rem;}
+.hub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+.hub{border:2px solid var(--ink);padding:1.75rem;display:flex;flex-direction:column;scroll-margin-top:calc(var(--nav-h, 62px) + 1rem);}
+.hub p{margin-bottom:.75rem;}
+.hub .pkg-link{align-self:flex-start;margin-top:auto;}
+@media(max-width:1000px){
+  .defs{padding:2.5rem 1.5rem 0;}
+  .hubs{padding:3rem 1.5rem;}
+  .defs-grid,.hub-grid{grid-template-columns:1fr;}
+  .def{border-right:none;border-bottom:2px solid var(--ink);}
+  .def:last-child{border-bottom:none;}
+}
+
 /* FOOTER */
 footer{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 4rem;border-top:2px solid var(--ink);}
 .f-copy-wrap{display:flex;flex-direction:column;gap:.2rem;}
@@ -267,7 +294,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
     <div class="logo-name">Adjona <span>Technology</span></div>
   </a>
   <ul class="nav-links">
-    <li><a href="index.html#approach">About</a></li>
+    <li><a href="index.html#about">About</a></li>
     <li><a href="services.html">Services</a></li>
     <li><a href="projects-support.html">Projects &amp; Support</a></li>
     <li><a href="packages.html" class="active">Solution Packages</a></li>
@@ -301,6 +328,16 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
   <div class="fs b"></div><div class="fs r"></div><div class="fs g"></div><div class="fs y"></div>
 </div>
 
+<section class="defs" id="hubs-and-packages">
+  <h2>Hubs, packages and services: <span class="serif">what is the difference?</span></h2>
+  <div class="defs-grid">
+    <div class="def"><h3>Hub</h3><p>A working application developed by Adjona to support a specific area of your organisation, such as volunteers, trustees or a shared inbox. It runs in your own Microsoft 365, and your team uses it every day.</p></div>
+    <div class="def"><h3>Solution package</h3><p>What you buy. A defined offering that covers configuring a solution, deploying it in your Microsoft 365 and handing it over to your team. Most packages set up a hub.</p></div>
+    <div class="def"><h3>Consultancy service</h3><p>Professional expertise against an agreed requirement, such as a review, advice, bespoke development or integration. See our <a href="services.html">services</a> and <a href="prices.html">prices</a>.</p></div>
+  </div>
+  <p class="defs-note">For example, the Assisted Inbox Triage Package sets up the Inbox Triage hub. Some hubs come in more than one edition.</p>
+</section>
+
 <section class="packages">
 
   <!-- Package 1: Secure Operations Hub -->
@@ -309,6 +346,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
       <div class="pkg-num">Package 01</div>
       <div class="pkg-label" style="color:var(--ms-blue);">Operations &amp; Governance</div>
       <h2 class="pkg-title">Secure Operations<br><span class="serif">Hub Package</span></h2>
+      <p class="pkg-gets"><strong>Hub this package sets up:</strong> Secure Operations Hub</p>
       <p class="pkg-desc">For organisations with scattered files, unclear permissions, manual trackers and weak operational visibility. Adjona configures SharePoint, Microsoft Lists, Teams, Forms and Power Automate into a structured operating hub that helps small teams manage work more safely and consistently.</p>
       <div class="pkg-outcome">
         <div class="pkg-outcome-label">Outcome</div>
@@ -333,6 +371,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
       <div class="pkg-num">Package 02</div>
       <div class="pkg-label" style="color:var(--ms-red);">Inbox &amp; Workflow</div>
       <h2 class="pkg-title">Assisted Inbox<br><span class="serif">Triage Package</span></h2>
+      <p class="pkg-gets"><strong>Hub this package sets up:</strong> Inbox Triage</p>
       <p class="pkg-desc">For organisations using shared mailboxes to manage enquiries, referrals, requests or support messages. Adjona builds a structured triage workflow using Outlook, Power Automate, SharePoint, Microsoft Lists and Teams, helping staff see what has arrived, who needs to act and what has already been handled.</p>
       <div class="pkg-outcome">
         <div class="pkg-outcome-label">Outcome</div>
@@ -357,6 +396,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
       <div class="pkg-num">Package 03</div>
       <div class="pkg-label" style="color:var(--ms-grn);">Case Management &amp; Assessment</div>
       <h2 class="pkg-title">Case &amp; Assessment<br><span class="serif">Workflow Package</span></h2>
+      <p class="pkg-gets"><strong>Hub this package sets up:</strong> Case and Assessment</p>
       <p class="pkg-desc">For organisations managing referrals, assessments, safeguarding indicators, follow-ups or service-user records using forms, spreadsheets or email. Adjona builds a structured workflow using Microsoft Forms, SharePoint, Microsoft Lists, Power Automate and Teams.</p>
       <div class="pkg-outcome">
         <div class="pkg-outcome-label">Outcome</div>
@@ -384,6 +424,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
       <div class="pkg-num">Package 04</div>
       <div class="pkg-label" style="color:var(--ms-blue);">Housing &amp; Property Compliance</div>
       <h2 class="pkg-title">Property Compliance <span class="serif">Visibility Package</span></h2>
+      <p class="pkg-gets"><strong>Hub this package sets up:</strong> Property Compliance</p>
       <p class="pkg-desc">For small housing associations, almshouses, community-led housing providers and property-owning charities that need clearer visibility of overdue safety checks, missing records and property-level compliance risks. Includes a structured compliance register and Power BI dashboard with overdue and due-soon indicators.</p>
       <div class="pkg-outcome">
         <div class="pkg-outcome-label">Outcome</div>
@@ -407,6 +448,7 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
       <div class="pkg-num">Package 05</div>
       <div class="pkg-label" style="color:var(--ms-blue);">Compliance &amp; Governance Evidence</div>
       <h2 class="pkg-title">Adjona Evidence <span class="serif">Workspace</span></h2>
+      <p class="pkg-gets"><strong>Hub this package sets up:</strong> Evidence Workspace</p>
       <p class="pkg-desc">For care providers, housing organisations, charities, CICs and regulated small organisations that need a structured Microsoft 365 workspace for compliance, governance and operational evidence. Helps you organise scattered files, track review dates, manage evidence gaps and show progress more confidently when asked.</p>
       <div class="pkg-outcome">
         <div class="pkg-outcome-label">Outcome</div>
@@ -425,7 +467,91 @@ footer{display:flex;align-items:center;justify-content:space-between;padding:1.5
       <a href="enquiry.html?re=evidence-workspace" class="pkg-request">Request a proposal for this package &rarr;</a>
     </div>
   </div>
+  <!-- Package 6: AI Knowledge Assistant -->
+  <div class="pkg-card" id="ai-knowledge-assistant">
+    <div class="pkg-card-left">
+      <div class="pkg-num">Package 06</div>
+      <div class="pkg-label" style="color:var(--ms-red);">Artificial Intelligence &amp; Business Applications</div>
+      <h2 class="pkg-title">AI Knowledge Assistant <span class="serif">Package</span></h2>
+      <p class="pkg-gets"><strong>What this package sets up:</strong> a custom AI assistant built around your content, rather than a hub</p>
+      <p class="pkg-desc">For charities, care providers and businesses looking to improve access to organisational information, answer routine enquiries and reduce repetitive administrative work.</p>
+      <p class="pkg-desc">A custom-branded AI assistant built using Azure OpenAI or Microsoft Foundry, grounded in agreed organisational knowledge sources. Includes configuration, knowledge preparation, response testing, deployment and administrator handover.</p>
+      <p class="pkg-desc">Connected and advanced editions can incorporate authenticated access, business application integrations, automated workflows and human approval processes.</p>
+      <div class="pkg-outcome">
+        <div class="pkg-outcome-label">Outcome</div>
+        A conversational way for customers or staff to access relevant organisational information, with defined knowledge sources, access arrangements and ongoing maintenance responsibilities.
+      </div>
+      <a href="https://businessapps.adjona.com/ai-assistants/" class="pkg-link">View AI Assistants &amp; Intelligent Automation &rarr;</a>
+    </div>
+    <div class="pkg-card-right">
+      <div class="pkg-pricing">
+        <div class="pkg-pricing-title">Package summary</div>
+        <div class="pkg-pricing-row"><span class="pkg-pricing-label">Typical setup investment</span><span class="pkg-pricing-val">from £2,950</span></div>
+        <div class="pkg-pricing-row"><span class="pkg-pricing-label">Azure consumption, additional licensing, hosting and optional ongoing support</span><span class="pkg-pricing-val">quoted separately</span></div>
+      </div>
+      <a href="enquiry.html?re=ai-knowledge-assistant" class="pkg-request">Request a proposal for this package &rarr;</a>
+    </div>
+  </div>
 
+</section>
+
+<section class="hubs" id="more-hubs">
+  <h2>More <span class="serif">Adjona hubs</span></h2>
+  <p class="hubs-intro">These hubs are set up in the same way: configured, deployed in your own Microsoft 365 and handed over to your team. You can try a hub with sample data first. We then agree the scope and price with you in writing.</p>
+  <h3 class="hubs-group">Charities</h3>
+  <div class="hub-grid">
+    <div class="hub" id="charity-operations-hub">
+      <h4>Charity Operations Hub</h4>
+      <p>Volunteers and staff in one place: applications, checks, induction, training, hours and expenses.</p>
+      <p><strong>Choose it when</strong> you need to manage volunteers and training.</p>
+      <a href="enquiry.html?re=charity-operations-hub" class="pkg-link">Ask about Charity Operations Hub &rarr;</a>
+    </div>
+    <div class="hub" id="charity-operations-hub-complete">
+      <h4>Charity Operations Hub Complete</h4>
+      <p>The larger edition. Everything in the Charity Operations Hub, plus safeguarding, incidents, complaints and data protection, with tighter access to sensitive records.</p>
+      <p><strong>Choose it when</strong> you also need to manage concerns, complaints and data requests.</p>
+      <a href="enquiry.html?re=charity-operations-hub-complete" class="pkg-link">Ask about Charity Operations Hub Complete &rarr;</a>
+    </div>
+    <div class="hub" id="trustee-manager">
+      <h4>Trustee Manager</h4>
+      <p>A trustee register and onboarding: roles, term dates, declarations and trustee documents.</p>
+      <p><strong>Choose it when</strong> you need to know who is on the board, when terms end and what has been signed.</p>
+      <a href="enquiry.html?re=trustee-manager" class="pkg-link">Ask about Trustee Manager &rarr;</a>
+    </div>
+    <div class="hub" id="charity-governance-hub">
+      <h4>Charity Governance Hub</h4>
+      <p>The larger edition. Everything in Trustee Manager, plus board meetings, conflicts of interest, policy reviews and regulator filing dates.</p>
+      <p><strong>Choose it when</strong> you want all your board records in one place.</p>
+      <a href="enquiry.html?re=charity-governance-hub" class="pkg-link">Ask about Charity Governance Hub &rarr;</a>
+    </div>
+    <div class="hub" id="casework-hub">
+      <h4>Casework Hub</h4>
+      <p>Clients, cases, notes, actions and documents for advocacy, support and youth services. Safeguarding concerns are kept in a separate, restricted area.</p>
+      <p><strong>Choose it when</strong> casework is your main service. For a simpler referral and assessment process, see the <a href="#case-assessment-workflow">Case &amp; Assessment Workflow Package</a>.</p>
+      <a href="enquiry.html?re=casework-hub" class="pkg-link">Ask about Casework Hub &rarr;</a>
+    </div>
+  </div>
+  <h3 class="hubs-group">Care and health</h3>
+  <div class="hub-grid">
+    <div class="hub" id="care-hub">
+      <h4>Care Hub</h4>
+      <p>Management oversight for supported living and homecare providers: staff checks, spot checks, incidents, complaints, audits and CQC evidence.</p>
+      <p><strong>Choose it when</strong> you want one view of how the service is running. It works alongside your care planning, medication and rostering software and does not replace it.</p>
+      <a href="enquiry.html?re=care-hub" class="pkg-link">Ask about Care Hub &rarr;</a>
+    </div>
+    <div class="hub" id="dspt-evidence">
+      <h4>DSPT Evidence</h4>
+      <p>Every Data Security and Protection Toolkit item, with an owner, an answer and its evidence. You still make your own submission.</p>
+      <p><strong>Choose it when</strong> you are preparing for the toolkit. For wider evidence, see the <a href="#evidence-workspace">Adjona Evidence Workspace</a>. For help with the work itself, see our <a href="prices.html?service=DSPT-SUP#svc-DSPT-SUP">DSPT Evidence Support</a> service.</p>
+      <a href="enquiry.html?re=dspt-evidence" class="pkg-link">Ask about DSPT Evidence &rarr;</a>
+    </div>
+    <div class="hub" id="occupational-health-hub">
+      <h4>Occupational Health Hub</h4>
+      <p>Referrals, appointments, recalls and reports for small occupational health providers, with office work and clinical records kept apart.</p>
+      <p><strong>Choose it when</strong> you run an occupational health service.</p>
+      <a href="enquiry.html?re=occupational-health-hub" class="pkg-link">Ask about Occupational Health Hub &rarr;</a>
+    </div>
+  </div>
 </section>
 
 <div style="padding:1.25rem 4rem;border-bottom:1px solid var(--border);background:var(--off);display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
